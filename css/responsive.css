@@ -1,0 +1,578 @@
+/* 반응형 디자인 */
+
+/* 태블릿 (768px ~ 1024px) */
+@media (max-width: 1024px) {
+    :root {
+        --container-padding: 0 30px;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .intro-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .intro-image {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .contact-grid {
+        gap: 40px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    
+    .footer-info {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+}
+
+/* 작은 태블릿 (600px ~ 768px) */
+@media (max-width: 768px) {
+    :root {
+        --section-padding: 60px 0;
+        --container-padding: 0 20px;
+    }
+    
+    /* 헤더 */
+    .nav-menu {
+        position: fixed;
+        top: 88px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 88px);
+        background: white;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 50px;
+        transition: left 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-menu li {
+        margin: 20px 0;
+    }
+    
+    .nav-menu a {
+        font-size: 1.2rem;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+    
+    /* 히어로 */
+    .hero {
+        height: 70vh;
+        min-height: 500px;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .slider-prev,
+    .slider-next {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .slider-prev {
+        left: 15px;
+    }
+    
+    .slider-next {
+        right: 15px;
+    }
+    
+    /* USP 섹션 */
+    .usp-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+    }
+    
+    .usp-item {
+        padding: 30px 20px;
+    }
+    
+    .usp-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .usp-item h3 {
+        font-size: 1.1rem;
+    }
+    
+    /* 섹션 헤더 */
+    .section-header h2 {
+        font-size: 2rem;
+    }
+    
+    .intro-text h2 {
+        font-size: 2rem;
+    }
+    
+    /* 객실 미리보기 */
+    .rooms-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .room-card {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .room-features {
+        gap: 10px;
+    }
+    
+    .room-features span {
+        font-size: 0.8rem;
+    }
+    
+    /* 예약 폼 */
+    .form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .form-group {
+        text-align: center;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group button {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    /* 연락처 */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .contact-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-btn {
+        padding: 25px;
+    }
+    
+    /* 푸터 */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        text-align: center;
+    }
+}
+
+/* 모바일 (480px 이하) */
+@media (max-width: 480px) {
+    :root {
+        --container-padding: 0 15px;
+    }
+    
+    /* 고정 예약 바 */
+    .fixed-reservation-bar {
+        padding: 8px 0;
+    }
+    
+    .fixed-reservation-bar .container {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .fixed-reservation-bar span {
+        font-size: 0.9rem;
+    }
+    
+    .btn-reservation-fixed {
+        padding: 6px 15px;
+        font-size: 0.9rem;
+    }
+    
+    /* 헤더 */
+    .header {
+        top: 60px;
+    }
+    
+    .navbar {
+        padding: 10px 0;
+    }
+    
+    .nav-brand h1 {
+        font-size: 22px;
+    }
+    
+    .nav-brand span {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+    
+    .nav-menu {
+        top: 60px;
+        height: calc(100vh - 60px);
+    }
+    
+    /* 히어로 */
+    .hero {
+        margin-top: 60px;
+        height: 60vh;
+        min-height: 400px;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .btn-large {
+        padding: 15px 25px;
+        font-size: 1rem;
+    }
+    
+    /* USP 섹션 */
+    .usp-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .usp-item {
+        padding: 25px 15px;
+    }
+    
+    .usp-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+    
+    .usp-item h3 {
+        font-size: 1rem;
+    }
+    
+    .usp-item p {
+        font-size: 0.9rem;
+    }
+    
+    /* 섹션 헤더 */
+    .section-header {
+        margin-bottom: 40px;
+    }
+    
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .section-header p {
+        font-size: 1rem;
+    }
+    
+    .intro-text h2 {
+        font-size: 1.8rem;
+    }
+    
+    .intro-subtitle {
+        font-size: 1rem;
+    }
+    
+    /* 기능 목록 */
+    .intro-features {
+        gap: 12px;
+    }
+    
+    .feature-item {
+        gap: 12px;
+        font-size: 0.9rem;
+    }
+    
+    .feature-item i {
+        font-size: 1rem;
+    }
+    
+    /* 객실 카드 */
+    .room-image {
+        height: 200px;
+    }
+    
+    .room-content {
+        padding: 20px;
+    }
+    
+    .room-content h3 {
+        font-size: 1.2rem;
+    }
+    
+    .room-content p {
+        font-size: 0.9rem;
+    }
+    
+    .room-features {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .price {
+        font-size: 1.3rem;
+    }
+    
+    /* 예약 섹션 */
+    .reservation-text h2 {
+        font-size: 2rem;
+    }
+    
+    .reservation-text p {
+        font-size: 1rem;
+    }
+    
+    .quick-booking-form {
+        padding: 30px 20px;
+    }
+    
+    /* 연락처 */
+    .contact-info h3,
+    .contact-actions h3 {
+        font-size: 1.3rem;
+    }
+    
+    .contact-item {
+        margin-bottom: 20px;
+    }
+    
+    .contact-item strong {
+        font-size: 0.9rem;
+    }
+    
+    .contact-item p {
+        font-size: 0.9rem;
+    }
+    
+    .contact-btn {
+        padding: 20px 15px;
+    }
+    
+    .contact-btn i {
+        font-size: 1.5rem;
+    }
+    
+    .contact-btn span {
+        font-size: 0.9rem;
+    }
+    
+    /* 푸터 */
+    .footer {
+        padding: 40px 0 15px;
+    }
+    
+    .footer-info h3 {
+        font-size: 1.2rem;
+    }
+    
+    .footer-info p,
+    .footer-contact p {
+        font-size: 0.8rem;
+    }
+    
+    .footer-links h4,
+    .footer-contact h4 {
+        font-size: 1rem;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .footer-bottom {
+        font-size: 0.8rem;
+    }
+}
+
+/* 초소형 모바일 (360px 이하) */
+@media (max-width: 360px) {
+    .hero-title {
+        font-size: 1.7rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .btn-large {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .section-header h2 {
+        font-size: 1.6rem;
+    }
+    
+    .intro-text h2 {
+        font-size: 1.6rem;
+    }
+    
+    .usp-item {
+        padding: 20px 10px;
+    }
+    
+    .room-content {
+        padding: 15px;
+    }
+    
+    .quick-booking-form {
+        padding: 20px 15px;
+    }
+    
+    .contact-btn {
+        padding: 15px 10px;
+    }
+}
+
+/* 가로 방향 (landscape) 모바일 */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        height: 100vh;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .btn-large {
+        padding: 10px 20px;
+    }
+}
+
+/* 터치 디바이스 최적화 */
+@media (hover: none) {
+    .btn-primary:hover,
+    .btn-secondary:hover,
+    .contact-btn:hover,
+    .room-card:hover,
+    .usp-item:hover {
+        transform: none;
+    }
+    
+    .btn-primary:active,
+    .btn-secondary:active {
+        transform: scale(0.98);
+    }
+    
+    .contact-btn:active,
+    .room-card:active {
+        transform: scale(0.99);
+    }
+}
+
+/* 고해상도 디스플레이 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .hero-slider .slide {
+        background-attachment: scroll;
+    }
+}
+
+/* 접근성: 애니메이션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .hero-slider .slide {
+        transition: none;
+    }
+    
+    .fade-in {
+        transition: none;
+    }
+}
+
+/* 다크 모드 지원 */
+@media (prefers-color-scheme: dark) {
+    .nav-menu {
+        background: #1a1a1a;
+        color: white;
+    }
+    
+    .nav-menu a {
+        color: white;
+    }
+}
+
+/* 인쇄 스타일 */
+@media print {
+    .fixed-reservation-bar,
+    .slider-nav,
+    .slider-indicators,
+    .contact-buttons,
+    .social-links {
+        display: none !important;
+    }
+    
+    .hero {
+        height: auto;
+        margin-top: 0;
+    }
+    
+    .slide {
+        position: static;
+        opacity: 1;
+        height: auto;
+        background: none;
+    }
+    
+    .slide-content {
+        color: #000;
+    }
+    
+    * {
+        box-shadow: none !important;
+    }
+}

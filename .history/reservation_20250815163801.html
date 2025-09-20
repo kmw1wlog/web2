@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>예약 문의 - 비치웨이 게스트하우스</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 상단 예약 버튼 고정 -->
+    <div class="fixed-reservation-bar">
+        <div class="container">
+            <span>지금 예약하고 최고의 송정 여행을 경험하세요!</span>
+            <button class="btn-reservation-fixed" onclick="scrollToReservation()">
+                <i class="fas fa-calendar-check"></i> 예약하기
+            </button>
+        </div>
+    </div>
+
+    <!-- 헤더 -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html">
+                        <h1>BEACHWAY</h1>
+                        <span>GUESTHOUSE</span>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">홈</a></li>
+                    <li><a href="rooms.html">객실</a></li>
+                    <li><a href="facilities.html">시설</a></li>
+                    <li><a href="location.html">위치</a></li>
+                    <li><a href="reservation.html" class="active">예약</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 페이지 헤더 -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1>예약 문의</h1>
+                <p>비치웨이 게스트하우스에서 특별한 추억을 만들어보세요</p>
+                <nav class="breadcrumb">
+                    <a href="index.html">홈</a>
+                    <span><i class="fas fa-chevron-right"></i></span>
+                    <span>예약</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- 예약 방법 선택 -->
+    <section class="reservation-methods">
+        <div class="container">
+            <div class="methods-header">
+                <h2>예약 방법을 선택하세요</h2>
+                <p>편리한 방법으로 빠르고 쉽게 예약하실 수 있습니다</p>
+            </div>
+            
+            <div class="methods-grid">
+                <div class="method-card recommended">
+                    <div class="method-icon">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <h3>카카오톡 예약</h3>
+                    <p class="method-desc">가장 빠르고 편리한 예약 방법</p>
+                    <div class="method-features">
+                        <span><i class="fas fa-check"></i> 실시간 상담</span>
+                        <span><i class="fas fa-check"></i> 빠른 답변</span>
+                        <span><i class="fas fa-check"></i> 사진 전송 가능</span>
+                    </div>
+                    <div class="method-badge">추천</div>
+                    <button class="method-btn primary" onclick="openKakaoReservation()">
+                        카카오톡으로 예약하기
+                    </button>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>전화 예약</h3>
+                    <p class="method-desc">직접 상담을 통한 예약</p>
+                    <div class="method-features">
+                        <span><i class="fas fa-check"></i> 즉시 확정</span>
+                        <span><i class="fas fa-check"></i> 상세 안내</span>
+                        <span><i class="fas fa-check"></i> 맞춤 추천</span>
+                    </div>
+                    <div class="phone-number">010-5763-3421</div>
+                    <button class="method-btn secondary" onclick="makePhoneCall()">
+                        전화로 예약하기
+                    </button>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>온라인 문의</h3>
+                    <p class="method-desc">언제든지 편리한 온라인 예약</p>
+                    <div class="method-features">
+                        <span><i class="fas fa-check"></i> 24시간 접수</span>
+                        <span><i class="fas fa-check"></i> 상세 정보 입력</span>
+                        <span><i class="fas fa-check"></i> 이메일 확인</span>
+                    </div>
+                    <button class="method-btn secondary" onclick="scrollToOnlineForm()">
+                        온라인 문의하기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 온라인 예약 폼 -->
+    <section class="online-reservation" id="reservation">
+        <div class="container">
+            <div class="reservation-form-container">
+                <div class="form-header">
+                    <h2>온라인 예약 문의</h2>
+                    <p>아래 정보를 입력해주시면 빠른 시간 내에 연락드리겠습니다</p>
+                </div>
+                
+                <form class="reservation-form" id="reservationForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-calendar-alt"></i> 투숙 정보</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkin">체크인 날짜 *</label>
+                                <input type="date" id="checkin" name="checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout">체크아웃 날짜 *</label>
+                                <input type="date" id="checkout" name="checkout" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guests">투숙 인원 *</label>
+                                <select id="guests" name="guests" required>
+                                    <option value="">선택하세요</option>
+                                    <option value="1">1명</option>
+                                    <option value="2">2명</option>
+                                    <option value="3">3명</option>
+                                    <option value="4">4명</option>
+                                    <option value="5">5명</option>
+                                    <option value="6">6명</option>
+                                    <option value="7">7명 이상</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="roomType">선호 객실</label>
+                                <select id="roomType" name="roomType">
+                                    <option value="">선택하세요</option>
+                                    <option value="대형 온돌룸">대형 온돌룸</option>
+                                    <option value="중형 온돌룸">중형 온돌룸</option>
+                                    <option value="소형 온돌룸">소형 온돌룸</option>
+                                    <option value="4인 침대룸">4인 침대룸</option>
+                                    <option value="4인 벙크룸">4인 벙크룸</option>
+                                    <option value="더블룸">더블룸</option>
+                                    <option value="도미토리">도미토리</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> 예약자 정보</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">성명 *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">연락처 *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="010-1234-5678" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">이메일</label>
+                                <input type="email" id="email" name="email" placeholder="example@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="nationality">국적</label>
+                                <select id="nationality" name="nationality">
+                                    <option value="한국">한국</option>
+                                    <option value="미국">미국</option>
+                                    <option value="일본">일본</option>
+                                    <option value="중국">중국</option>
+                                    <option value="기타">기타</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3><i class="fas fa-comment-dots"></i> 추가 요청사항</h3>
+                        <div class="form-group full-width">
+                            <label for="requests">특별 요청사항</label>
+                            <textarea id="requests" name="requests" rows="4" placeholder="체크인 시간, 특별한 요청사항, 질문 등을 자유롭게 적어주세요."></textarea>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="pickup" value="yes">
+                                <span class="checkmark"></span>
+                                공항/역 픽업 서비스 희망 (별도 요금)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="breakfast" value="yes">
+                                <span class="checkmark"></span>
+                                조식 서비스 희망 (별도 요금)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="lateCheckin" value="yes">
+                                <span class="checkmark"></span>
+                                늦은 체크인 예정 (22시 이후)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <div class="privacy-notice">
+                            <h4><i class="fas fa-shield-alt"></i> 개인정보 처리 방침</h4>
+                            <div class="privacy-content">
+                                <p>수집하는 개인정보: 성명, 연락처, 이메일 주소, 투숙 정보</p>
+                                <p>수집 목적: 예약 확인, 투숙 관련 안내, 서비스 제공</p>
+                                <p>보유 기간: 투숙 완료 후 1년간 보관</p>
+                                <p>귀하는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으나, 이 경우 예약 서비스 이용이 제한될 수 있습니다.</p>
+                            </div>
+                            <label class="checkbox-label required">
+                                <input type="checkbox" name="privacy" value="agreed" required>
+                                <span class="checkmark"></span>
+                                개인정보 수집 및 이용에 동의합니다 *
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="reset" class="btn-reset">
+                            <i class="fas fa-redo"></i> 다시 작성
+                        </button>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> 예약 문의 보내기
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- 예약 안내 사이드바 -->
+            <div class="reservation-sidebar">
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> 예약 안내</h3>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <strong>체크인</strong>
+                            <span>15:00 이후</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>체크아웃</strong>
+                            <span>11:00 이전</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>예약 확정</strong>
+                            <span>선입금 또는 당일 결제</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>취소 정책</strong>
+                            <span>당일 취소 시 요금 발생</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <h3><i class="fas fa-headset"></i> 빠른 상담</h3>
+                    <p>급하시거나 문의사항이 있으시면 언제든지 연락주세요!</p>
+                    <div class="contact-methods">
+                        <a href="tel:010-5763-3421" class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>전화 상담</strong>
+                                <span>010-5763-3421</span>
+                            </div>
+                        </a>
+                        <a href="https://open.kakao.com/beachway" class="contact-method">
+                            <i class="fas fa-comment"></i>
+                            <div>
+                                <strong>카카오톡</strong>
+                                <span>실시간 채팅</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="policy-card">
+                    <h3><i class="fas fa-file-contract"></i> 이용 정책</h3>
+                    <ul>
+                        <li>객실 내 금연 (루프탑 흡연 가능)</li>
+                        <li>애완동물 동반 불가</li>
+                        <li>22시 이후 조용히 해주세요</li>
+                        <li>공용 시설 이용 후 정리정돈</li>
+                        <li>외부인 출입 불가</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>자주 묻는 질문</h2>
+                <p>예약 전 궁금한 사항들을 확인해보세요</p>
+            </div>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>체크인 시간을 변경할 수 있나요?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>기본 체크인 시간은 15:00이지만, 사전에 연락주시면 조정 가능합니다. 늦은 체크인(22시 이후)의 경우 미리 알려주세요.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>주차가 가능한가요?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>게스트하우스 전용 주차장은 없지만, 도보 2-3분 거리에 송정공영주차장이 있습니다. 시간당 1,000원으로 이용 가능합니다.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>취사가 가능한가요?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>대형/중형 온돌룸에는 취사시설이 완비되어 있습니다. 공용 주방도 있어 모든 투숙객이 이용 가능합니다.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>수건이나 어메니티가 제공되나요?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>수건, 샴푸, 바디워시 등 기본 어메니티가 제공됩니다. 개인 용품(칫솔, 치약 등)은 지참하시거나 근처 편의점에서 구매 가능합니다.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>해변까지 얼마나 걸리나요?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>송정해수욕장까지 도보로 1분 거리입니다. 게스트하우스에서 나와 바로 해변을 볼 수 있는 최고의 위치에 있습니다.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>공항에서 어떻게 오나요?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>김해공항에서 직행버스를 이용하면 송정역까지 45분 소요됩니다. 송정역에서 도보 2분 거리에 있어 매우 편리합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>비치웨이 게스트하우스</h3>
+                    <p>상호: 비치웨이 게스트하우스 | 대표: 김종학</p>
+                    <p>사업자번호: 845-04-02262</p>
+                    <p>주소: 부산시 해운대구 송정중앙로36번길 36-9(송정동)</p>
+                </div>
+                <div class="footer-links">
+                    <h4>바로가기</h4>
+                    <ul>
+                        <li><a href="rooms.html">객실안내</a></li>
+                        <li><a href="facilities.html">시설안내</a></li>
+                        <li><a href="location.html">위치안내</a></li>
+                        <li><a href="reservation.html">예약문의</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>연락처</h4>
+                    <p><i class="fas fa-phone"></i> 010-5763-3421</p>
+                    <p><i class="fas fa-envelope"></i> info@beachway.kr</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fas fa-blog"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Beachway Guesthouse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 성공 모달 -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-check-circle"></i> 예약 문의 완료</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>예약 문의가 성공적으로 전송되었습니다!</p>
+                <p>빠른 시간 내에 연락드리겠습니다.</p>
+                <div class="next-steps">
+                    <h4>다음 단계:</h4>
+                    <ul>
+                        <li>24시간 내 연락 예정</li>
+                        <li>객실 확인 및 요금 안내</li>
+                        <li>예약 확정 및 결제 안내</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeModal()">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/reservation.js"></script>
+</body>
+</html>

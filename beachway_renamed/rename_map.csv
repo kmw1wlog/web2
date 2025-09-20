@@ -1,0 +1,29 @@
+﻿src,pred_label,title_ko,slug,confidence,model,new_name
+001_105519479.jpg,exterior_day,외관(주간),main-exterior-day,0.98,gpt-4.1,01-main-exterior-day-01.jpg
+002_d61ebd5750756e6be0d979cb18896fb0.jpg,room_double,객실-더블룸,room-double,0.98,gpt-4.1,06-room-double-01.jpg
+003_27934023_210908155200105519477.jpg,rooftop_table,루프탑 좌석,rooftop-table,0.95,gpt-4.1,17-rooftop-table-01.jpg
+004_27934023_210908155200105519478.jpg,rooftop_table,루프탑 좌석,rooftop-table,0.95,gpt-4.1,17-rooftop-table-02.jpg
+005_27934023_210908155200105519476.jpg,dining,다이닝,dining,0.95,gpt-4.1,16-dining-01.jpg
+006_27934023_210908155200105519474.jpg,dining,다이닝,dining,0.85,gpt-4.1,16-dining-02.jpg
+007_b796a5e28188c92196ca5b016e4b17ac.jpg,room_ondol_large,객실-대형 온돌,room-ondol-large,0.95,gpt-4.1,10-room-ondol-large-01.jpg
+008_27934023_210908155200105519475.jpg,poi_cafe,주변-카페/스타벅스,poi-cafe,0.95,gpt-4.1,27-poi-cafe-01.jpg
+009_27934023_210908155200105519480.jpg,beach_view,해변 뷰,beach-view,0.98,gpt-4.1,04-beach-view-01.jpg
+010_0f9483f16399f7190c1f366aaebacbdd.jpg,room_double,객실-더블룸,room-double,0.98,gpt-4.1,06-room-double-02.jpg
+011_5031de57e4bbd5a39000f2ab70df52cd.jpg,exterior_day,외관(주간),main-exterior-day,0.98,gpt-4.1,01-main-exterior-day-02.jpg
+012_cc441524242a2061c1fd050a29a45ee3.jpg,room_ondol_large,객실-대형 온돌,room-ondol-large,0.95,gpt-4.1,10-room-ondol-large-02.jpg
+013_5a0e2a86fbad256959b0f6292360862d.jpg,room_ondol_large,객실-대형 온돌,room-ondol-large,0.95,gpt-4.1,10-room-ondol-large-03.jpg
+014_e812eff3552166ad602d2266ac5a429c.jpg,room_bunk_4p,객실-4인 벙크,room-bunk-4p,0.98,gpt-4.1,08-room-bunk-4p-01.jpg
+015_0b595747dedfb8c18d574a598ae3cf95.jpg,room_bunk_4p,객실-4인 벙크,room-bunk-4p,0.98,gpt-4.1,08-room-bunk-4p-02.jpg
+016_53709c3edcad8cb1feafe5ea1fad7241.jpg,room_bunk_4p,객실-4인 벙크,room-bunk-4p,0.95,gpt-4.1,08-room-bunk-4p-03.jpg
+017_4c1f04076754b4e44fd62ad813fd5acc.jpg,room_ondol_small,객실-소형 온돌,room-ondol-small,0.95,gpt-4.1,12-room-ondol-small-01.jpg
+018_11b9ea4c9dea7a52d09986cbd2b17c54.jpg,room_bunk_4p,객실-4인 벙크,room-bunk-4p,0.95,gpt-4.1,08-room-bunk-4p-04.jpg
+019_3b4cddfa9367da201851bbdd5a409ce4.jpg,room_ondol_medium,객실-중형 온돌,room-ondol-medium,0.85,gpt-4.1,11-room-ondol-medium-01.jpg
+020_823fd2f7c652d6f905b3df4afc7fe6e2.jpg,room_ondol_large,객실-대형 온돌,room-ondol-large,0.95,gpt-4.1,10-room-ondol-large-04.jpg
+021_d2e3f6bf6909cd4aa0df22a11dad801f.jpg,room_bunk_4p,객실-4인 벙크,room-bunk-4p,0.85,gpt-4.1,08-room-bunk-4p-05.jpg
+022_d0cfe9e008cb0ddd8db57f811c8aff9e.jpg,room_bunk_4p,객실-4인 벙크,room-bunk-4p,0.98,gpt-4.1,08-room-bunk-4p-06.jpg
+023_d126b33e4552db2524ee999bd10aca30.jpg,room_bunk_4p,객실-4인 벙크,room-bunk-4p,0.99,gpt-4.1,08-room-bunk-4p-07.jpg
+024_9f13b6fe436bcae36dbf92474dee148b.jpg,room_bunk_4p,객실-4인 벙크,room-bunk-4p,0.95,gpt-4.1,08-room-bunk-4p-08.jpg
+025_2_122624_02.jpg,beach_view,해변 뷰,beach-view,0.99,gpt-4.1,04-beach-view-02.jpg
+026_2_122655.jpg,poi_temple,주변-해안 사찰,poi-temple-coast,0.98,gpt-4.1,29-poi-temple-coast-01.jpg
+027_8760fdae92a5f6b689a7b4441ab15776.jpg,slogan_visual,브랜드 감성컷,brand-slogan,0.7,gpt-4.1,05-brand-slogan-01.jpg
+028_2_122623_02.jpg,beach_view,해변 뷰,beach-view,0.98,gpt-4.1,04-beach-view-03.jpg
